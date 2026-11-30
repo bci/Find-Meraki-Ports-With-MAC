@@ -333,6 +333,13 @@ artifact:
 A build tool's minified output is acceptable only where the readable source sits beside
 it in the repo and is what gets edited. Say so when that happens.
 
+**US spelling, not British** (Kent, 2026-11-29). Write American English in everything you
+write: code, comments, docs, commit messages and UI text. That means *color*, *behavior*,
+*organization*, *optimize*, *analyze*, *center*, *license*, *canceled* and *gray*. Fix a British
+spelling in a line you edit along with that line, and make a wider sweep its own change. Leave
+alone text that isn't yours to respell: quotations, proper names, identifiers an API or
+dependency defines, and a repo whose own rules pick British English.
+
 **Lint warnings are fixed, never ignored**, markdownlint included (Kent, 2026-11-02 and
 2026-11-16). A warning in a file you touch is fixed in the same change, or named and asked
 about. It is never dismissed as pre-existing, and never silenced with a blanket disable. A rule
@@ -369,7 +376,7 @@ other's change, with no error and nothing in the diff to notice.
 ## The Claude Account a Repo Is Worked In
 
 Work done under the wrong Claude account is billed to and recorded against the wrong
-client's organisation, and it cannot be moved afterwards. **The account this repo expects
+client's organization, and it cannot be moved afterwards. **The account this repo expects
 is named in its `claude-*` profile block.** A repo with no such block has no expectation,
 and nothing in this section applies to it.
 
@@ -382,7 +389,7 @@ and nothing in this section applies to it.
    and VS Code session on the Mac, and says nothing about the desktop app, which signs in
    separately.
 3. **Never `~/.claude.json`.** It holds whichever account last signed in or refreshed, from
-   any session in any folder. On 2026-11-24 it named one account and organisation while the
+   any session in any folder. On 2026-11-24 it named one account and organization while the
    session itself was in another, and a check built on it sent Kent toward logging out of a
    session that was correctly signed in.
 
@@ -567,7 +574,7 @@ and the right one depends on the client folder the repo sits in, so never assume
 ## Claude Account: `kent@bci.com`
 
 This repo is worked in the **`kent@bci.com`** Claude account, Kent's own Pro account. Work done
-under any other account is billed to and recorded against the wrong organisation. How to check
+under any other account is billed to and recorded against the wrong organization. How to check
 which account a session is in, and what to do when it is the wrong one: core, "The Claude
 Account a Repo Is Worked In".
 
