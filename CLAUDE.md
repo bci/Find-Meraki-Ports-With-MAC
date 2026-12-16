@@ -164,87 +164,33 @@ would have held the answer. A squash merge hides a branch's history from `git lo
 
 ## The Bookkeeping Is Part of the Change
 
-Four files describe this project to whoever arrives later, and they are wrong the moment a
-change lands without them:
+Four files are updated **in the same change**, not as a follow-up: `WORKLOG.md` (what was done
+and **why**), `VERSIONS.md` (what shipped), `features.yaml` (what exists and what is planned)
+and `ISSUES.md` (what is wrong or undecided). If a change is too small for a worklog entry, say
+so in one line rather than skipping silently.
 
-- `WORKLOG.md`: what was done, and **why**;
-- `VERSIONS.md`: what shipped;
-- `features.yaml`: what exists and what is planned, under stable `FEAT-NNNN` ids;
-- `ISSUES.md`: what is wrong or undecided, and still open.
-
-Updating them is **part of the work, not a follow-up task**.
-
-**`WORKLOG.md` holds this month and last month.** Older entries live in
-`docs/worklog/YYYY-MM.md`, one file per month, moved word for word by `claude-doctor worklog
-rotate <repo>`; run it when `claude-doctor check` reports `ROTATE`. New entries always go in
-`WORKLOG.md`. Read a month file only when the question is about that month.
-
-**Write the why, not the what.** The diff already shows what changed. The reasoning — the
-failure that motivated a guard, the cheaper approach that was rejected and why — is the part
-that cannot be recovered later, and it is the whole point of the file.
-
-**`complete` means it works, not that it shipped.** A feature that merged and fails on real
-input is `in-dev`, with the failure in `notes:`, however finished it looked in the PR. If you
-are tempted to round a measured failure up to `complete`, that is exactly the case this rule
-was written for.
-
-**Never renumber a `FEAT-NNNN`.** Ids are referenced from prompts, commit messages and other
-repos' manifests. A new feature takes the next free id.
-
-**An entry that lies is worse than no entry**, because it is the thing people trust *instead
-of* looking. A feature marked `complete` with a real limitation in `notes:` is honest; one
-marked `complete` that quietly is not, is not.
-
-**Don't record a moment as a state.** Merged, pushed, released, CI green, synced: these change
-outside the tree. Write them as an observation with a date ("CI green on 2026-11-01"), or say
-where to check. Never write them as standing fact.
-
-If a change is too small to be worth a worklog entry, it is small enough that saying so in
-one line costs nothing. Do that rather than skipping silently.
+- **Write the why, not the what.** The diff shows what changed. Record the failure that
+  motivated it and the cheaper approach that was rejected, which cannot be recovered later.
+- **`complete` means it works, not that it shipped.** A feature that fails on real input is
+  `in-dev`, with the failure in `notes:`. Never round a measured failure up to `complete`: an
+  entry that lies is worse than none, because people trust it instead of looking.
+- **Never renumber a `FEAT-NNNN`.** A new feature takes the next free id.
+- **Don't record a moment as a state.** Merged, pushed, released, CI green, synced: write a
+  dated observation ("CI green on 2026-11-01") or say where to check.
+- **`WORKLOG.md` holds this month and last month.** New entries go there. When `claude-doctor
+  check` reports `ROTATE`, run `claude-doctor worklog rotate <repo>`, which moves older ones to
+  `docs/worklog/YYYY-MM.md`. Read a month file only for a question about that month.
 
 ### `ISSUES.md`: open problems and pending decisions
 
-A finding that is not fixed in the same change goes in `ISSUES.md`. That covers a bug found
-while doing something else, a gap a review turned up, or a decision only the owner can make.
-Without it, open items scatter across worklog entries, turnovers and chat. Then the next
-session has no single place to ask "what is still wrong?", and an item found twice gets
-investigated twice.
-
-**It is written in the same change that finds or closes the issue.** The skeleton is
-`templates/ISSUES.md` in bci/claude-config.
-
-**The format:**
-
-- **Order:** newest first, one `##` entry per issue.
-- **Heading:** `## <STATUS> — <the problem in one line>`, where the status is `OPEN`,
-  `RESOLVED` or `WONTFIX`.
-- **Fields:**
-  - **Date:** the day it was found (ISO 8601).
-  - **Area:** the files, components or documents it concerns.
-  - **Severity:**
-    - `HIGH`: wrong now, enforceable now, or has a fixed date;
-    - `MEDIUM`: a real gap with no immediate clock;
-    - `LOW`: tidy-up.
-  - **Issue:** what is wrong, as observed. Quote the text or show the output.
-  - **Source:** where it was found and how it was verified ("read in the PDF by …", "test
-    reproduces it", "relayed, not re-checked"). The same evidence rule as everywhere else.
-  - **Options:** what could be done. Name **who decides** when it is not the agent's call.
-- **Closing:** a closed issue keeps its entry and gains `- **Resolved <date>:** …` or
-  `- **Won't fix <date>:** …`, giving the outcome and the commit or `FEAT-NNNN` that closed it.
-  Never delete a closed entry; what was decided and why is the record.
-
-**An OPEN issue is a claim, not a fact.** It was true when it was written. Before acting on one
-or repeating it, re-check it: run the command or read the file it names. If it is already
-resolved, close it in this change with what you saw.
-
-**Where an item belongs:**
-
-- **A feature's known limitation** stays in `features.yaml` `notes:`. Add an issue only when
-  someone has to act on it.
-- **The reasoning behind a fix** goes in `WORKLOG.md`. The issue links to it rather than
-  repeating it.
-- **A repo with nothing open** still keeps the file, saying "Nothing open". An empty file says
-  someone looked; a missing one says nothing.
+- **A finding not fixed in the same change goes here**: a bug found on the way, a gap a review
+  turned up, a decision only the owner can make. Write it in the change that finds it.
+- **Follow the entry template**, a comment in the repo's `ISSUES.md`, newest first. If it is
+  missing, add it from claude-config's `templates/ISSUES.md`. Never delete a closed entry.
+- **An OPEN issue is a claim, not a fact.** Re-check it before acting on it or repeating it. If
+  it is already resolved, close it in this change with what you saw.
+- **Elsewhere:** a feature's known limitation stays in `features.yaml` `notes:` unless someone
+  has to act on it. The reasoning behind a fix goes in `WORKLOG.md`, and the issue links to it.
 
 <!-- CLAUDE-PROFILE:bookkeeping:END v1 -->
 

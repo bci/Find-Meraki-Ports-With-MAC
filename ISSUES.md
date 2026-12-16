@@ -12,6 +12,20 @@ in the bookkeeping profile in `CLAUDE.md` ("`ISSUES.md`: open problems and pendi
 
 ---
 
+<!--
+Entry template (copy above the first entry, newest first):
+
+## OPEN — <the problem in one line>
+
+- **Date:** YYYY-MM-DD
+- **Area:** <files, components or documents>
+- **Severity:** HIGH | MEDIUM | LOW. <why, in a clause>
+- **Issue:** <what is wrong, as observed; quote the text or show the output>
+- **Source:** <where it was found and how it was verified>
+- **Options:** <what could be done; who decides>
+- **Resolved YYYY-MM-DD:** <outcome, and the commit or FEAT-NNNN> (added when closed)
+-->
+
 ## OPEN — Bracket ranges in MAC patterns never match, including the README's own example
 
 - **Date:** 2026-10-16
