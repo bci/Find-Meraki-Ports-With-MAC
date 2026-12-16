@@ -6,28 +6,35 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![GitHub release](https://img.shields.io/github/release/bci/Find-Meraki-Ports-With-MAC.svg)](https://github.com/bci/Find-Meraki-Ports-With-MAC/releases)
 
-A Go CLI tool that queries the Meraki Dashboard API to find which switch and port a MAC address or IP address is associated with. Supports both Meraki MS switches and Cisco Catalyst switches managed by Meraki.
+A Go CLI tool that queries the Meraki Dashboard API to find which switch and port a MAC address or
+IP address is associated with. Supports both Meraki MS switches and Cisco Catalyst switches managed
+by Meraki.
 
 ## Use Cases
 
 This tool helps network administrators quickly locate devices and troubleshoot network issues:
 
 **Security & Compliance:**
+
 - **Rogue DHCP Server Detection** - Locate unauthorized devices offering DHCP addresses on the network
 - **Rogue Access Point Detection** - Find unauthorized wireless access points connected to switch ports
 - **Security Incident Response** - Track down devices involved in security events or policy violations
-- **MAC Address Spoofing Investigation** - Verify physical location of devices claiming specific MAC addresses
+- **MAC Address Spoofing Investigation** - Verify physical location of devices claiming specific
+  MAC addresses
 - **Compliance Audits** - Verify device locations and port assignments match documentation
 
 **Network Troubleshooting:**
+
 - **Duplicate IP Address Resolution** - Locate devices with conflicting IP addresses by their IP
 - **IP Address Investigation** - Find switch ports for devices by IP address instead of MAC
-- **MAC Flapping Detection** - Find devices appearing on multiple ports (potential network loops or misconfigurations)
+- **MAC Flapping Detection** - Find devices appearing on multiple ports (potential network loops or
+  misconfigurations)
 - **Broadcast/Multicast Storm Sources** - Identify the switch port where problematic traffic originates
 - **Network Loop Detection** - Locate ports involved in spanning tree issues or physical loops
 - **Connectivity Troubleshooting** - Verify which port a specific device is connected to by IP or MAC
 
 **Operations & Inventory:**
+
 - **VLAN Membership Verification** - Confirm devices are on the correct port and VLAN
 - **Port Security Violations** - Locate devices triggering port security alerts
 - **Device Inventory** - Build accurate physical topology maps of connected devices
@@ -35,7 +42,8 @@ This tool helps network administrators quickly locate devices and troubleshoot n
 
 ## Switch Families Tested
 
-- **Meraki MS Series**: MS120, MS125, MS210, MS220, MS225, MS250, MS350, MS355, MS390, MS410, MS425, MS450
+- **Meraki MS Series**: MS120, MS125, MS210, MS220, MS225, MS250, MS350, MS355, MS390, MS410,
+  MS425, MS450
 - **Cisco Catalyst (Meraki-managed)**: C9300 series
 
 ## APIs Used
@@ -47,51 +55,60 @@ This tool utilizes the following Meraki Dashboard API v1 endpoints:
 - `GET /networks/{networkId}/devices` - List all devices in a network
 - `GET /networks/{networkId}/clients` - Get network-level client information (includes IP-to-MAC mappings)
 - `GET /devices/{serial}/clients` - Get device-level client information (fallback)
-- `POST /devices/{serial}/liveTools/macTable` - Initiate live MAC table lookup (critical for Catalyst switches)
+- `POST /devices/{serial}/liveTools/macTable` - Initiate live MAC table lookup (critical for
+  Catalyst switches)
 - `GET /devices/{serial}/liveTools/macTable/{macTableId}` - Poll for MAC table lookup results
-- `GET /devices/{serial}/switch/ports/statuses` - Determine uplink ports (matches what Meraki Dashboard shows)
-- `GET /networks/{networkId}/switch/linkAggregations` - Map `AGGR/n` link-aggregation ports to their member ports
-- `GET /devices/{serial}/switch/ports` and `GET /devices/{serial}/switch/ports/{portId}` - Port mode (access/trunk), VLAN and AGGR membership fallback
-- `POST /devices/{serial}/liveTools/arpTable` and `GET /devices/{serial}/liveTools/arpTable/{arpTableId}` - Fill in a missing IP for a found MAC
-- `GET /networks/{networkId}/topology/linkLayer` - Topology view in the web interface (falls back to the device list)
+- `GET /devices/{serial}/switch/ports/statuses` - Determine uplink ports (matches what Meraki
+  Dashboard shows)
+- `GET /networks/{networkId}/switch/linkAggregations` - Map `AGGR/n` link-aggregation ports to
+  their member ports
+- `GET /devices/{serial}/switch/ports` and `GET /devices/{serial}/switch/ports/{portId}` - Port
+  mode (access/trunk), VLAN and AGGR membership fallback
+- `POST /devices/{serial}/liveTools/arpTable` and
+  `GET /devices/{serial}/liveTools/arpTable/{arpTableId}` - Fill in a missing IP for a found MAC
+- `GET /networks/{networkId}/topology/linkLayer` - Topology view in the web interface (falls back
+  to the device list)
 
-All calls are read-only apart from the two `POST .../liveTools/...` calls, which start a lookup job on the switch.
+All calls are read-only apart from the two `POST .../liveTools/...` calls, which start a lookup job
+on the switch.
 
-The live MAC table lookup is essential for Cisco Catalyst switches managed by Meraki, as standard client endpoints may have limited visibility. The clients API provides IP-to-MAC resolution for IP-based lookups.
+The live MAC table lookup is essential for Cisco Catalyst switches managed by Meraki, as standard
+client endpoints may have limited visibility. The clients API provides IP-to-MAC resolution for
+IP-based lookups.
 
 ## Usage
 
-```
+```text
 Find-Meraki-Ports-With-MAC.exe --mac 00:11:22:33:44:55 --network ALL --org "My Org" --output-format csv
 ```
 
 Find by IP address:
 
-```
+```text
 Find-Meraki-Ports-With-MAC.exe --ip 192.168.1.100 --network ALL --org "My Org" --output-format csv
 ```
 
 Filter by switch/port:
 
-```
+```text
 Find-Meraki-Ports-With-MAC.exe --mac 00:11:22:33:44:55 --network "City" --switch ccc9300xa --port 3
 ```
 
 Dump full forwarding table (filtered by switch/port if provided):
 
-```
+```text
 Find-Meraki-Ports-With-MAC.exe --test-full-table --network "City" --switch ccc9300xa
 ```
 
 Verbose logging to console:
 
-```
+```text
 Find-Meraki-Ports-With-MAC.exe --ip 192.168.1.100 --verbose
 ```
 
 Troubleshooting:
 
-```
+```text
 Find-Meraki-Ports-With-MAC.exe --list-orgs
 Find-Meraki-Ports-With-MAC.exe --list-networks --org "My Org"
 Find-Meraki-Ports-With-MAC.exe --test-api
@@ -99,18 +116,19 @@ Find-Meraki-Ports-With-MAC.exe --test-api
 
 Help:
 
-```
+```text
 Find-Meraki-Ports-With-MAC.exe --help
 ```
 
 Version:
 
-```
+```text
 Find-Meraki-Ports-With-MAC.exe --version
 ```
 
 Output:
-```
+
+```text
 Find-Meraki-Ports-With-MAC version 1.2.0
   Commit:     a1b2c3d
   Build Time: 2024-01-15T10:30:00Z
@@ -122,13 +140,13 @@ Find-Meraki-Ports-With-MAC version 1.2.0
 
 Launch a user-friendly web interface for device resolution with real-time features:
 
-```
+```text
 Find-Meraki-Ports-With-MAC.exe --interactive
 ```
 
 Launch with sanitised demo data (no API key required — useful for screenshots and demos):
 
-```
+```text
 Find-Meraki-Ports-With-MAC.exe --interactive --test-data
 ```
 
@@ -136,14 +154,18 @@ Find-Meraki-Ports-With-MAC.exe --interactive --test-data
 
 The web interface provides:
 
-- **API Key Management**: Input and validation of Meraki API keys (or the key from your `.env`, used automatically)
+- **API Key Management**: Input and validation of Meraki API keys (or the key from your `.env`,
+  used automatically)
 - **Organization & Network Selection**: Dropdown menus for easy navigation, including "All Networks"
-- **Device Resolution**: Search by MAC address or IP address; results can be sorted and exported as CSV or JSON
+- **Device Resolution**: Search by MAC address or IP address; results can be sorted and exported as
+  CSV or JSON
 - **Network Topology**: Interactive visualization of switch connections (D3.js, loaded from d3js.org)
 - **Real-time Logs**: Live logging with WebSocket streaming
-- **Manufacturer Lookup**: Vendor name from the MAC's OUI, looked up online at `api.macvendors.com` (only the first three octets are sent)
+- **Manufacturer Lookup**: Vendor name from the MAC's OUI, looked up online at `api.macvendors.com`
+  (only the first three octets are sent)
 
-`/api/alerts` and `/api/logs` exist but are stubs that return empty lists; there is no alert monitoring yet.
+`/api/alerts` and `/api/logs` exist but are stubs that return empty lists; there is no alert
+monitoring yet.
 
 **Run it from the repository root.** The page's JavaScript and CSS are served from `./static/`
 relative to the current working directory, so a binary started elsewhere (for example one
@@ -157,22 +179,25 @@ your key. (The live-log WebSocket only accepts connections from the UI's own ori
 ### Web Interface Features
 
 - **Responsive Design**: Works on desktop and mobile devices
-- **Persistent Sessions**: Remembers your org, network and log-level selections between visits (browser localStorage)
+- **Persistent Sessions**: Remembers your org, network and log-level selections between visits
+  (browser localStorage)
 - **RESTful API**: Backend provides JSON APIs for integration
 - **WebSocket Support**: Real-time updates for logs and alerts
 - **Topology Visualization**: Interactive network maps with D3.js
 
 ### Web Server Configuration
 
-```
+```text
 Find-Meraki-Ports-With-MAC.exe --interactive --web-port 8080 --web-host localhost
 ```
 
 **Web Server Flags:**
+
 - --web-port: Port for web server (default: 8080)
 - --web-host: Host for web server (default: localhost)
 
 **Environment Variables:**
+
 - WEB_PORT: Default web server port
 - WEB_HOST: Default web server host
 
@@ -182,7 +207,7 @@ The web interface is available at `http://localhost:8080` (or configured host/po
 
 Running with verbose logging shows the search process across networks and switches:
 
-```
+```text
 $ Find-Meraki-Ports-With-MAC.exe --ip 192.168.1.100 --org "My Organization" --verbose
 2026-02-19T12:20:00-08:00 [DEBUG] Resolving IP: 192.168.1.100
 2026-02-19T12:20:05-08:00 [DEBUG] Resolved IP 192.168.1.100 to MAC 40:a6:b7:a5:3b:e0 (hostname: ITCONSOLE.ci.gardena.ca.us)
@@ -202,35 +227,41 @@ My Organization,Network1,switch6,XXXX-XXXX-XXXX,51,,40:a6:b7:a5:3b:e0,192.168.1.
 
 Accepted formats:
 
-- 00:11:22:33:44:55
-- 08f1b36f9c25
-- 08.f1.b3.6f.9c.25
-- 08f1.b36f.9c25
+- `00:11:22:33:44:55`
+- `08f1b36f9c25`
+- `08.f1.b3.6f.9c.25`
+- `08f1.b36f.9c25`
 
 Wildcard patterns:
 
-- 08:f1:b3:6f:9c:*
-- 08:f1:b3:6f:9c:[1-4][0-f]
+- `08:f1:b3:6f:9c:*`
+- `08:f1:b3:6f:9c:[1-4][0-f]`
 
 ## Configuration (.env file)
 
-The app reads configuration from a `.env` file. By default it looks for
-**`~/.env.find-mac`** in your home directory — this file is created automatically
-with commented-out stubs the first time you run the app.
+The app reads configuration from a **per-user** `.env` file that lives outside
+the repo, in the shared per-user `.env` folder on your home drive. Credentials
+are per user and must never be kept in the repo folder, which only contains the
+`.env.example` template. The file is created automatically with commented-out
+stubs the first time you run the app.
 
 | Platform | Default location |
-|----------|------------------|
-| macOS / Linux | `~/.env.find-mac` (`/home/<user>/.env.find-mac`) |
-| Windows | `%USERPROFILE%\.env.find-mac` (e.g. `C:\Users\kent\.env.find-mac`) |
+| ---------- | ------------------ |
+| Windows | `%HOMEDRIVE%\.env\meraki-ports-with-mac.env` (e.g. `H:\.env\meraki-ports-with-mac.env`) |
+| macOS / Linux (or Windows without `HOMEDRIVE`) | `~/.env/meraki-ports-with-mac.env` |
+
+First-time setup on Windows:
+
+```powershell
+New-Item -ItemType Directory -Force H:\.env | Out-Null
+Copy-Item .env.example H:\.env\meraki-ports-with-mac.env
+# then edit H:\.env\meraki-ports-with-mac.env and set MERAKI_API_KEY
+```
 
 You can override the path with `--env <filepath>`:
 
 ```bash
-# Use a shared config on a network drive
 findmac --env /Volumes/share/meraki.env --mac 00:11:22:33:44:55
-
-# Use a project-local .env
-findmac --env .env --mac 00:11:22:33:44:55
 ```
 
 ### Variables
@@ -252,24 +283,29 @@ findmac --env .env --mac 00:11:22:33:44:55
 ## Flags
 
 **Required (one of):**
+
 - --mac: MAC address or wildcard pattern
 - --ip: IP address to resolve to MAC (mutually exclusive with --mac)
 
 **Filtering:**
+
 - --org: organization name (default from .env)
 - --network: network name or ALL (default from .env)
 - --switch: filter by switch name (case-insensitive substring)
 - --port: filter by port name/number
 
 **Output:**
+
 - --output-format: csv | text | html (default from .env)
 
 **Tuning:**
+
 - --retry: max API retry attempts on HTTP 429 rate limiting (default 6, or `MERAKI_RETRIES`)
 - --mac-table-poll: live MAC/ARP table poll attempts, 2 s apart (default 15, or `MERAKI_MAC_POLL`)
 - --dns-servers: comma-separated DNS servers for reverse (PTR) hostname lookups (or `DNS_SERVERS`)
 
 **Troubleshooting & Testing:**
+
 - --list-orgs: list organizations the API key can access
 - --list-networks: list networks per organization
 - --test-api: validate the API key
@@ -277,17 +313,22 @@ findmac --env .env --mac 00:11:22:33:44:55
 - --verbose: send DEBUG logs to console (overrides --log-level and --log-file)
 
 **Logging:**
+
 - --log-file: log file path (default from .env)
 - --log-level: DEBUG | INFO | WARNING | ERROR
 
 **Configuration:**
-- --env: path to `.env` config file (default: `~/.env.find-mac`; created automatically if absent)
+
+- --env: path to `.env` config file (default: `H:\.env\meraki-ports-with-mac.env` — see
+  [Configuration](#configuration-env-file); created automatically if absent)
 
 **Information:**
+
 - --version: show version, commit, build time, and repository URL
 - --help: show usage, flags, env vars, and examples
 
 **Interactive Web Interface:**
+
 - --interactive: launch web interface mode
 - --test-data: launch web interface with sanitised demo data (no API key required)
 - --web-port: port for web server (default: 8080)
@@ -296,6 +337,7 @@ findmac --env .env --mac 00:11:22:33:44:55
 ## Output formats
 
 All output formats include the following columns:
+
 - Org: Organization name
 - Network: Network name  
 - Switch: Switch name
@@ -306,7 +348,8 @@ All output formats include the following columns:
 - IP: IP address (from the --ip lookup, the Meraki clients list, or the switch's ARP table)
 - Hostname: Resolved hostname (when available)
 - Last Seen: Last seen timestamp
-- Uplink: `yes` when the switch reports the port as an uplink — the device is further upstream, not on this port
+- Uplink: `yes` when the switch reports the port as an uplink — the device is further upstream, not
+  on this port
 
 - csv (default)
 - text
@@ -320,7 +363,8 @@ All output formats include the following columns:
 - Hostname resolution performs reverse DNS lookups and may not be available for all IPs.
 - The --ip and --mac flags are mutually exclusive - use one or the other.
 - `--port` matches substrings, so `--port 3` also matches ports 13, 23, 33, ...
-- With `--verbose`, a `DEBUG:` line is printed to stdout before the results, so redirect carefully when capturing CSV.
+- With `--verbose`, a `DEBUG:` line is printed to stdout before the results, so redirect carefully
+  when capturing CSV.
 
 ## Installation
 
@@ -343,17 +387,20 @@ go build -o Find-Meraki-Ports-With-MAC.exe .
 Use the provided build script to create binaries for Windows, macOS, and Linux:
 
 **PowerShell (Windows):**
+
 ```powershell
 .\build.ps1
 ```
 
 **Bash (macOS/Linux):**
+
 ```bash
 chmod +x build.sh
 ./build.sh
 ```
 
 **Make (macOS/Linux):**
+
 ```bash
 make build-all
 # Or build for specific platforms:
@@ -394,4 +441,4 @@ See the [LICENSE](LICENSE) file for details.
 
 ## Repository
 
-https://github.com/bci/Find-Meraki-Ports-With-MAC
+<https://github.com/bci/Find-Meraki-Ports-With-MAC>
